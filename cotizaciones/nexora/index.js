@@ -176,6 +176,7 @@ async function play() {
   tStart = performance.now();
   const voice = mode === "voice";
   $("#chatBody").hidden = voice; $("#voiceBody").hidden = !voice;
+  $("#chatBody").style.display = voice ? "none" : "flex"; $("#voiceBody").style.display = voice ? "flex" : "none";
   $("#chatStatus").textContent = voice ? "llamada en curso" : "en línea";
   $("#vCaption").innerHTML = "";
   const clock = voice ? setInterval(() => { if (id === runId) $("#vTime").textContent = stamp(); }, 500) : null;
