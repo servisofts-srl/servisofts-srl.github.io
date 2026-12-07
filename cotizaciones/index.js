@@ -27,6 +27,18 @@ const COTIZACIONES = [
     tags: ["Cobranza digital", "Comisiones", "Integración Renova"],
     fecha: "2026-11-04",
   },
+  {
+    slug: "nexora",
+    codigo: "COT-2026-003",
+    titulo: "Agentes de IA de texto y voz · Nexora",
+    resumen: "Asesores virtuales por WhatsApp, web y teléfono para la venta de paneles solares, integrados al sistema y CRM de Nexora.",
+    tipo: "Inteligencia artificial",
+    estado: "En revisión",
+    emoji: "☀️",
+    cover: "linear-gradient(135deg,#05070d 0%,#1f6fe5 50%,#ff7a1a 100%)",
+    tags: ["Agente de voz", "WhatsApp", "Integración CRM"],
+    fecha: "2026-12-07",
+  },
 ];
 
 const list = document.getElementById("qList");

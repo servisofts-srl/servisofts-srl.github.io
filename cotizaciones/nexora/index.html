@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Agentes de IA de texto y voz · Nexora · Servisofts</title>
+  <meta name="description" content="Cotización COT-2026-003: agentes de inteligencia artificial de texto y voz para la atención al cliente de Nexora, integrados a su sistema y CRM.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header data-nav></header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="nx-hero">
+      <canvas id="nxField" aria-hidden="true"></canvas>
+      <div class="nx-glow g1"></div><div class="nx-glow g2"></div>
+      <div class="container nx-hero-inner">
+        <div class="nx-hero-copy">
+          <a class="back" href="../">← Cotizaciones</a>
+          <div class="nx-logo" aria-label="Nexora">
+            <span>NE</span><svg viewBox="0 0 100 100" class="nx-x" aria-hidden="true">
+              <defs>
+                <linearGradient id="xb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb3ff"/><stop offset="1" stop-color="#1f6fe5"/></linearGradient>
+                <linearGradient id="xo" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient>
+              </defs>
+              <path d="M8 4h24l60 92H68z" fill="url(#xb)"/>
+              <path d="M92 4H68L8 96h24z" fill="url(#xo)" opacity=".95"/>
+            </svg><span>ORA</span>
+            <small>× Servisofts</small>
+          </div>
+          <span class="eyebrow">COT-2026-003 · Diciembre 2026</span>
+          <h1>Agentes de IA que <span class="nx-grad">atienden, cotizan y venden</span> paneles solares 24/7</h1>
+          <p class="lead">Un asesor virtual por WhatsApp, web y teléfono que habla como su mejor vendedor, consulta su sistema en tiempo real y deja cada oportunidad registrada en su CRM.</p>
+          <div class="hero-cta">
+            <a href="#demo" class="btn nx-btn">Ver al agente en acción</a>
+            <a href="#inversion" class="btn">Ver inversión</a>
+          </div>
+          <div class="nx-kpis">
+            <div><b data-count="24" data-suffix="/7">0</b><span>atención sin pausas</span></div>
+            <div><b data-count="3" data-prefix="&lt;" data-suffix=" s">0</b><span>tiempo de respuesta</span></div>
+            <div><b id="kWeeks">—</b><span>para salir en vivo</span></div>
+          </div>
+        </div>
+
+        <div class="nx-orb-wrap" aria-hidden="true">
+          <div class="nx-orb">
+            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+            <div class="core"><div class="sun"></div></div>
+          </div>
+          <div class="float-card fc1"><i>☀️</i><div><b>Sistema 5,4 kWp</b><span>cotizado en 40 s</span></div></div>
+          <div class="float-card fc2"><i>📞</i><div><b>Llamada atendida</b><span>02:14 · visita agendada</span></div></div>
+          <div class="float-card fc3"><i>✅</i><div><b>Lead creado en CRM</b><span>etapa: visita técnica</span></div></div>
+        </div>
+      </div>
+      <div class="nx-marquee" aria-hidden="true"><div>
+        <span>WhatsApp</span><span>Llamadas</span><span>Web chat</span><span>Instagram</span><span>Messenger</span><span>Cotización solar</span><span>Agenda de visitas</span><span>Seguimiento de pedidos</span><span>CRM Nexora</span>
+        <span>WhatsApp</span><span>Llamadas</span><span>Web chat</span><span>Instagram</span><span>Messenger</span><span>Cotización solar</span><span>Agenda de visitas</span><span>Seguimiento de pedidos</span><span>CRM Nexora</span>
+      </div></div>
+    </section>
+
+    <!-- ============ DEMO ============ -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Demo</span>
+          <h2>Así atiende a <span class="nx-grad">sus clientes</span></h2>
+          <p class="lead">Una conversación de ejemplo. A la derecha ve lo que el agente hace por detrás en su sistema mientras conversa.</p>
+        </div>
+
+        <div class="demo-tabs reveal" role="tablist">
+          <button role="tab" class="on" data-mode="text">💬 Agente de texto</button>
+          <button role="tab" data-mode="voice">🎙️ Agente de voz</button>
+          <button class="replay" id="replay" title="Repetir">↻ Repetir</button>
+        </div>
+
+        <div class="demo-grid reveal">
+          <!-- Teléfono -->
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="chat-head">
+                <div class="av">N</div>
+                <div><b>Nexora · Asesor solar</b><span id="chatStatus">en línea</span></div>
+              </div>
+              <div class="chat-body" id="chatBody"></div>
+              <div class="voice-body" id="voiceBody" hidden>
+                <div class="v-orb"><div></div><div></div><div></div></div>
+                <b class="v-name">Nexora</b>
+                <span class="v-time" id="vTime">00:00</span>
+                <div class="wave" id="wave"></div>
+                <div class="v-caption" id="vCaption"></div>
+                <div class="v-btns"><span>🔇</span><span class="end">✆</span><span>🔊</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Consola -->
+          <div class="console card">
+            <div class="console-head"><span class="dots"><i></i><i></i><i></i></span> Actividad del agente</div>
+            <div class="console-body" id="consoleBody"></div>
+            <div class="console-foot">
+              <div><small>Intención</small><b id="cIntent">—</b></div>
+              <div><small>Sentimiento</small><b id="cSent">—</b></div>
+              <div><small>Etapa CRM</small><b id="cStage">—</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="muted demo-note">Simulación ilustrativa: nombres, precios y datos de ejemplo. En producción el agente usa el catálogo, precios y reglas reales de Nexora.</p>
+      </div>
+    </section>
+
+    <!-- ============ CAPACIDADES ============ -->
+    <section class="section section-alt" id="capacidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Qué incluye</span>
+          <h2>Dos agentes, <span class="nx-grad">un solo cerebro</span></h2>
+          <p class="lead">Texto y voz comparten conocimiento, memoria del cliente y conexión al CRM: lo que un cliente dijo por WhatsApp lo sabe también el agente de voz.</p>
+        </div>
+        <div class="grid grid-3" id="caps"></div>
+      </div>
+    </section>
+
+    <!-- ============ ARQUITECTURA ============ -->
+    <section class="section" id="arquitectura">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Integración</span>
+          <h2>Se conecta a <span class="nx-grad">lo que ya tienen</span></h2>
+          <p class="lead">No reemplazamos su sistema ni su CRM: el agente los usa a través de APIs, como lo haría un asesor con usuario propio.</p>
+        </div>
+        <div class="flow reveal">
+          <div class="flow-col">
+            <div class="node">💬 WhatsApp</div><div class="node">🌐 Web chat</div><div class="node">📸 Instagram / Messenger</div><div class="node">📞 Línea telefónica</div>
+          </div>
+          <svg class="flow-lines" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 25 C50 25 50 100 100 100"/><path d="M0 75 C50 75 50 100 100 100"/><path d="M0 125 C50 125 50 100 100 100"/><path d="M0 175 C50 175 50 100 100 100"/>
+          </svg>
+          <div class="flow-center"><div class="brain"><span>IA</span></div><b>Agentes Nexora</b><small>conocimiento · reglas · memoria · escalamiento</small></div>
+          <svg class="flow-lines" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 100 C50 100 50 50 100 50"/><path d="M0 100 C50 100 50 150 100 150"/>
+          </svg>
+          <div class="flow-col">
+            <div class="node big">⚙️ Sistema Nexora<small>productos · stock · pedidos</small></div>
+            <div class="node big">📇 CRM Nexora<small>clientes · leads · seguimiento</small></div>
+          </div>
+        </div>
+
+        <div class="api-switch reveal">
+          <h3>¿Quién construye las APIs?</h3>
+          <div class="seg" id="apiSeg">
+            <button class="on" data-api="0">Nexora las provee</button>
+            <button data-api="1">Servisofts las desarrolla</button>
+          </div>
+          <p id="apiExplain" class="muted"></p>
+          <div class="endpoints" id="endpoints"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROI ============ -->
+    <section class="section section-alt" id="roi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Retorno</span>
+          <h2>Cuánto vale <span class="nx-grad">no perder un solo lead</span></h2>
+          <p class="lead">Mueva los valores con los datos de Nexora. El cálculo es una estimación de referencia.</p>
+        </div>
+        <div class="roi reveal">
+          <div class="card roi-in">
+            <label>Consultas por mes <output id="oQ"></output><input type="range" id="iQ" min="200" max="10000" step="100" value="1500"></label>
+            <label>Consultas que hoy se pierden (fuera de horario o sin respuesta a tiempo) <output id="oLost"></output><input type="range" id="iLost" min="5" max="60" step="1" value="30"></label>
+            <label>Tasa de cierre de un lead bien atendido <output id="oConv"></output><input type="range" id="iConv" min="1" max="20" step="0.5" value="4"></label>
+            <label>Margen promedio por instalación (USD) <output id="oMargin"></output><input type="range" id="iMargin" min="200" max="5000" step="50" value="900"></label>
+          </div>
+          <div class="roi-out">
+            <div class="card roi-big"><small>Ventas adicionales estimadas por mes</small><b id="rSales">—</b><span id="rSalesNote"></span></div>
+            <div class="card roi-big hot"><small>Margen adicional por mes</small><b id="rMargin">—</b><span id="rMarginNote"></span></div>
+            <div class="card roi-big"><small>Recupera la inversión en</small><b id="rPayback">—</b><span>considerando operación mensual incluida</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CRONOGRAMA ============ -->
+    <section class="section" id="cronograma">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cronograma</span>
+          <h2>En vivo en <span class="nx-grad" id="totalWeeks">—</span></h2>
+          <p class="lead">Entregas cada dos semanas para que el equipo de Nexora pruebe y ajuste el tono del agente desde el inicio.</p>
+        </div>
+        <div class="timeline reveal" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ============ INVERSIÓN ============ -->
+    <section class="section section-alt" id="inversion">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Inversión</span>
+          <h2>Propuesta <span class="nx-grad">económica</span></h2>
+        </div>
+        <div class="invest reveal">
+          <div class="card invest-table-wrap">
+            <table class="invest-table">
+              <thead><tr><th>Concepto</th><th class="num">USD</th></tr></thead>
+              <tbody id="investBody"></tbody>
+              <tfoot><tr><td>Inversión total</td><td class="num" id="investTotal"></td></tr></tfoot>
+            </table>
+            <label class="opt-toggle">
+              <input type="checkbox" id="optApi">
+              <span class="sw"></span>
+              <span><b>Incluir desarrollo de APIs</b><small>Opcional: solo si el sistema de Nexora no puede exponerlas.</small></span>
+            </label>
+          </div>
+          <aside class="invest-side">
+            <div class="card total-card nx-total">
+              <small>Inversión total</small>
+              <b id="investBig"></b>
+              <span id="investBs"></span>
+              <span class="muted">Tipo de cambio de referencia: Bs 12,09 por USD.</span>
+              <a class="btn nx-btn btn-block" href="../../#contacto">Aceptar propuesta</a>
+            </div>
+            <div class="card">
+              <h3>Operación mensual</h3>
+              <ul class="checks" id="monthly"></ul>
+              <p class="muted small">El consumo de IA y telefonía se factura a costo real, sin recargo, con reporte mensual.</p>
+            </div>
+            <div class="card">
+              <h3>Forma de pago</h3>
+              <ul class="checks"><li>40% al iniciar</li><li>30% al entregar el agente de texto</li><li>30% al salir en vivo</li></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PASOS ============ -->
+    <section class="section" id="pasos">
+      <div class="container">
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <div class="icon-badge">🛡️</div>
+            <h3>Garantías</h3>
+            <ul class="checks">
+              <li>El agente nunca inventa precios: solo cotiza con datos que devuelve su sistema.</li>
+              <li>Escalamiento a un asesor humano cuando el cliente lo pide o la conversación lo requiere.</li>
+              <li>Toda conversación queda grabada, transcrita y asociada al cliente en el CRM.</li>
+              <li>Los datos y el conocimiento entrenado son propiedad de Nexora.</li>
+              <li>90 días de garantía de ajustes sin costo después de salir en vivo.</li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">🚀</div>
+            <h3>Próximos pasos</h3>
+            <ol class="next-steps">
+              <li><b>Aprobar la propuesta</b><span>Confirmar alcance y si se incluye el desarrollo de APIs.</span></li>
+              <li><b>Reunión técnica</b><span>Revisar el sistema y el CRM actual de Nexora y la documentación disponible.</span></li>
+              <li><b>Entregar conocimiento</b><span>Catálogo, precios, preguntas frecuentes, guiones de venta y políticas de garantía.</span></li>
+              <li><b>Elegir la voz y el número</b><span>Probamos voces en español con acento local y conectamos la línea.</span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="legal reveal">Validez de la propuesta: 30 días. Los costos de consumo de IA, telefonía y WhatsApp Business dependen del volumen real y de las tarifas de cada proveedor.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-footer></footer>
+
+  <script src="../../assets/js/brand.js" data-root="../../" data-active="cotizaciones"></script>
+  <script src="index.js"></script>
+</body>
+</html>
