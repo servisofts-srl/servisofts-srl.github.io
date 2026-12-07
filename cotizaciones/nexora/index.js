@@ -15,7 +15,6 @@ const COTIZACION = {
     ["Pruebas, capacitación y puesta en marcha", "Pruebas con casos reales, capacitación al equipo y acompañamiento en la salida en vivo.", 800],
   ],
   apis: ["Desarrollo de APIs en el sistema de Nexora", "Construcción, documentación y seguridad (tokens, límites, registros) de los endpoints que necesitan los agentes.", 3200],
-  soporte: 390,             // USD/mes
   costoConversacion: 0.03,  // USD por conversación de texto (IA)
   costoMinutoVoz: 0.12,     // USD por minuto (voz + telefonía)
   minPorLlamada: 3,
@@ -80,8 +79,10 @@ function renderInvest() {
   big.textContent = usd(total());
   big.classList.remove("bump"); void big.offsetWidth; big.classList.add("bump");
   $("#investBs").textContent = `≈ ${bs(total() * COTIZACION.tc)}`;
+  const cuota = total() / 3;
+  $("#pagos").innerHTML = ["Mes 1 · al iniciar", "Mes 2 · avance del desarrollo", "Mes 3 · a la entrega"]
+    .map((t) => `<li><b>${usd(cuota)}</b> ${t}</li>`).join("");
   $("#monthly").innerHTML = `
-    <li><b>${usd(COTIZACION.soporte)}/mes</b> soporte, monitoreo, ajustes y nuevas respuestas</li>
     <li><b>~USD ${COTIZACION.costoConversacion.toFixed(2)}</b> por conversación de texto</li>
     <li><b>~USD ${COTIZACION.costoMinutoVoz.toFixed(2)}</b> por minuto de voz (IA + telefonía)</li>
     <li>Mensajes de WhatsApp según tarifa de Meta</li>`;
