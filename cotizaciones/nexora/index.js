@@ -2,15 +2,14 @@
    Nexora · Agentes de IA de texto y voz
    1) COTIZACION → módulos, precios, operación mensual, cronograma
    2) Demo animada (texto y voz)
-   3) Calculadora de retorno
    ========================================================== */
 const COTIZACION = {
   tc: 12.09,
   modulos: [
-    ["Agente de texto omnicanal", "WhatsApp Business, chat web, Instagram y Messenger. Respuestas, calificación de leads, envío de fichas y fotos de productos.", 2500],
+    ["Agente de texto por WhatsApp", "WhatsApp Business. Respuestas, calificación de leads, envío de fichas y fotos de productos.", 2500],
     ["Agente de voz", "Atiende y realiza llamadas en español natural, entiende interrupciones, transcribe y resume cada llamada. Línea propia o SIP.", 3000],
     ["Central telefónica Asterisk", "Instalación y configuración de la central para llamadas entrantes y salientes del agente de voz, troncal SIP, colas, grabación y transferencia a asesores.", 0],
-    ["Integración con Meta Business", "Conexión de la API oficial de WhatsApp Business, Instagram y Messenger sobre la empresa ya validada de Nexora; números, plantillas y webhooks.", 0],
+    ["Integración con Meta Business", "Conexión de la API oficial de WhatsApp Business sobre la empresa ya validada de Nexora; números, plantillas y webhooks.", 0],
     ["Integración con sistema y CRM", "Conexión a las APIs de Nexora: consulta de productos, stock, pedidos y clientes; creación y actualización de leads.", 1800],
     ["Panel de supervisión", "Conversaciones en vivo, toma de control por un asesor, métricas de atención y conversión, ajuste de instrucciones sin programar.", 1200],
     ["Pruebas, capacitación y puesta en marcha", "Pruebas con casos reales, capacitación al equipo y acompañamiento en la salida en vivo.", 800],
@@ -86,7 +85,6 @@ function renderInvest() {
     <li><b>~USD ${COTIZACION.costoConversacion.toFixed(2)}</b> por conversación de texto</li>
     <li><b>~USD ${COTIZACION.costoMinutoVoz.toFixed(2)}</b> por minuto de voz (IA + telefonía)</li>
     <li>Mensajes de WhatsApp según tarifa de Meta</li>`;
-  renderRoi();
 }
 
 /* ---------------- Cronograma ---------------- */
@@ -95,7 +93,7 @@ function renderTimeline() {
   const fases = [
     ["Descubrimiento y diseño", "guiones, tono y reglas", 0, 2],
     ...(withApi ? [["Desarrollo de APIs", "en el sistema de Nexora", 1, 5, true]] : []),
-    ["Agente de texto", "WhatsApp, web y redes", 2, 6],
+    ["Agente de texto", "WhatsApp Business", 2, 6],
     ["Integración sistema y CRM", "consultas y registro de leads", 3 + s, 7 + s],
     ["Agente de voz", "voz, telefonía y llamadas salientes", 5, 9 + s],
     ["Panel de supervisión", "métricas y toma de control", 6, 9 + s],
@@ -111,28 +109,6 @@ function renderTimeline() {
     </div>`).join("");
   if (tl.classList.contains("in")) { tl.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => tl.classList.add("in"))); }
 }
-
-/* ---------------- ROI ---------------- */
-const inputs = ["Q", "Lost", "Conv", "Margin"];
-function renderRoi() {
-  const q = +$("#iQ").value, lost = +$("#iLost").value / 100, conv = +$("#iConv").value / 100, margin = +$("#iMargin").value;
-  $("#oQ").textContent = q.toLocaleString("es-BO");
-  $("#oLost").textContent = Math.round(lost * 100) + "%";
-  $("#oConv").textContent = (conv * 100).toLocaleString("es-BO") + "%";
-  $("#oMargin").textContent = usd(margin);
-  const recovered = q * lost;
-  const sales = recovered * conv;
-  const gain = sales * margin;
-  const ops = COTIZACION.soporte + q * (1 - COTIZACION.shareVoz) * COTIZACION.costoConversacion + q * COTIZACION.shareVoz * COTIZACION.minPorLlamada * COTIZACION.costoMinutoVoz;
-  const net = gain - ops;
-  $("#rSales").textContent = "+" + sales.toLocaleString("es-BO", { maximumFractionDigits: 1 });
-  $("#rSalesNote").textContent = `${Math.round(recovered).toLocaleString("es-BO")} consultas recuperadas al mes`;
-  $("#rMargin").textContent = usd(gain);
-  $("#rMarginNote").textContent = `operación estimada: ${usd(ops)}/mes`;
-  if (net <= 0) $("#rPayback").textContent = "—";
-  else { const m = total() / net; $("#rPayback").textContent = m < 1 ? `${Math.max(1, Math.ceil(m * 30))} días` : `${m.toLocaleString("es-BO", { maximumFractionDigits: 1 })} meses`; }
-}
-inputs.forEach((k) => $("#i" + k).addEventListener("input", renderRoi));
 
 /* ---------------- Demo ---------------- */
 const TEXT_SCRIPT = [

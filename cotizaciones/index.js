@@ -31,7 +31,7 @@ const COTIZACIONES = [
     slug: "nexora",
     codigo: "COT-2026-003",
     titulo: "Agentes de IA de texto y voz · Nexora",
-    resumen: "Asesores virtuales por WhatsApp, web y teléfono para la venta de paneles solares, integrados al sistema y CRM de Nexora.",
+    resumen: "Asesores virtuales por WhatsApp y teléfono para la venta de paneles solares, integrados al sistema y CRM de Nexora.",
     tipo: "Inteligencia artificial",
     estado: "En revisión",
     emoji: "☀️",
