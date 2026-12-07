@@ -7,7 +7,7 @@
 
 const PROPUESTA = {
   tipoCambio: 12.09,
-  mantenimiento: 1500,
+  mantenimiento: { sinServidores: 300, conServidores: 450 },
   objetivos: [
     "Implementar una aplicación móvil multiplataforma.",
     "Incorporar una billetera digital para los usuarios.",
@@ -28,16 +28,6 @@ const PROPUESTA = {
     ["🖥️", "Panel administrativo web", ["Dashboard general", "Administración de usuarios", "Gestión de rifas y sorteos", "Gestión de raspaditas", "Administración de billeteras", "Gestión de pagos y retiros", "Gestión de ganadores", "Configuración de reglas de pago", "Gestión de presupuestos", "Risk Management Engine", "Reportes financieros", "Auditoría y seguridad", "Configuración general"]],
     ["📊", "Reportes y estadísticas", ["Ingresos por ventas", "Tickets vendidos", "Participaciones por juego", "Premios generados", "Premios pendientes", "Premios pagados", "Recargas y retiros", "Exposición financiera", "Presupuestos ejecutados", "Resultados por período", "Historial administrativo"]],
   ],
-  modalidades: [
-    ["🍀", "Tres símbolos iguales"],
-    ["🔢", "Encuentra los números ganadores"],
-    ["🎁", "Descubre el premio"],
-    ["⭐", "Encuentra el símbolo especial"],
-    ["🅱️", "Raspadita tipo bingo"],
-    ["💰", "Cofres del tesoro"],
-    ["🃏", "Cartas de la suerte"],
-  ],
-  configRaspaditas: ["Precio por jugada", "Cantidad de participaciones", "Presupuesto individual", "Inventario y distribución de premios", "Premios mínimos y máximos", "Probabilidades publicadas", "Resultados registrados", "Control de premios pendientes", "Pausa y finalización de campañas"],
   riesgoModulos: ["Risk Management", "Purchase Limits", "Payout Limits", "Exposure Limits", "Liability Management", "Player Limits", "Budget Management", "Fraud Management"],
   riesgoReglas: ["Presupuesto global semanal", "Presupuesto independiente por juego", "Límites de compra por usuario", "Límites de pago por premio", "Exposición financiera máxima", "Control de obligaciones pendientes", "Alertas automáticas", "Bloqueo de nuevas participaciones al alcanzar límites", "Historial de cambios y auditoría"],
   riesgoEjemplo: [
@@ -47,29 +37,10 @@ const PROPUESTA = {
     ["Cofres del tesoro", 5000, 5000],
   ],
   fases: ["Análisis, arquitectura y diseño UX/UI", "Backend y seguridad", "Usuarios y billetera", "Aplicaciones móviles y pagos", "Rifas, sorteos y tickets", "Raspaditas digitales", "Risk Management y panel administrativo", "Integraciones y pruebas", "Implementación y capacitación"],
-  conceptos: [
-    ["Análisis, arquitectura y UX/UI", 5500],
-    ["Backend, API y seguridad", 10000],
-    ["Aplicaciones Android e iOS", 14000],
-    ["Rifas y sorteos", 7000],
-    ["Motor de raspaditas", 9000],
-    ["Billetera e integración de pagos", 9000],
-    ["Risk Management Engine", 9000],
-    ["Panel administrativo y reportes", 6000],
-    ["QA, infraestructura y despliegue", 4000],
-    ["Gestión del proyecto y documentación", 2500],
-  ],
-  hitos: [
-    ["Inicio y firma de contrato", 20],
-    ["Aprobación de arquitectura y diseño", 15],
-    ["Backend y módulos principales", 20],
-    ["Aplicaciones y billetera", 20],
-    ["Panel y Risk Management", 15],
-    ["Pruebas y entrega final", 10],
-  ],
+  pagos: [["Mes 1", 3000], ["Mes 2", 2200], ["Mes 3", 2200], ["Mes 4", 2200], ["Mes 5", 2200], ["Mes 6", 2200]],
   incluyeMantenimiento: ["Mantenimiento correctivo", "Actualizaciones de seguridad", "Monitoreo técnico", "Respaldo de información", "Corrección de errores", "Soporte técnico", "Mantenimiento de integraciones"],
   entrega: ["Aplicaciones móviles", "Panel administrativo", "Backend y API", "Código fuente según contrato", "Documentación técnica", "Manual administrativo", "Manual de usuario", "Capacitación para administradores"],
-  externos: ["Servidores y consumo de infraestructura", "Comisiones de pasarelas de pago", "Dominio y servicios externos", "Mensajería SMS", "Licencias y autorizaciones regulatorias", "Certificaciones técnicas externas", "Auditorías independientes", "Asesoramiento jurídico", "Capital destinado a premios", "Gastos de operación comercial"],
+  externos: ["Servidores y consumo de infraestructura (salvo en el mantenimiento con servidores)", "Comisiones de pasarelas de pago", "Dominio y servicios externos", "Mensajería SMS", "Licencias y autorizaciones regulatorias", "Certificaciones técnicas externas", "Auditorías independientes", "Asesoramiento jurídico", "Capital destinado a premios", "Gastos de operación comercial"],
 };
 
 const RIFA = {
@@ -120,22 +91,19 @@ async function sha256(text) {
 /* ---------------- secciones estáticas ---------------- */
 (function renderPropuesta() {
   const P = PROPUESTA;
-  const total = P.conceptos.reduce((a, c) => a + c[1], 0);
+  const total = P.pagos.reduce((a, p) => a + p[1], 0);
   const lista = (sel, items) => { $(sel).innerHTML = items.map((x) => `<li>${x}</li>`).join(""); };
 
   $("#kTotal").textContent = usd(total);
-  $("#kMant").textContent = usd(P.mantenimiento);
+  $("#kMant").textContent = `Desde ${usd(P.mantenimiento.sinServidores)}`;
   $("#cTotal").textContent = usd(total);
-  $("#cMant").textContent = `${usd(P.mantenimiento)} mensuales`;
+  $("#cMant").textContent = `${usd(P.mantenimiento.sinServidores)} o ${usd(P.mantenimiento.conServidores)} con servidores`;
 
   lista("#goalList", P.objetivos);
   $("#featGrid").innerHTML = P.componentes.map(([e, t, l], i) => `
     <article class="card card-hover feat reveal" style="transition-delay:${i * 50}ms">
       <div class="icon-badge">${e}</div><h3>${t}</h3>
       <ul>${l.map((x) => `<li>${x}</li>`).join("")}</ul></article>`).join("");
-
-  $("#modeGrid").innerHTML = P.modalidades.map(([e, t], i) => `<div class="mode"><span>${e}</span><small>${i + 1}</small><b>${t}</b></div>`).join("");
-  lista("#scratchConfig", P.configRaspaditas);
 
   $("#riskMods").innerHTML = P.riesgoModulos.map((m) => `<span class="chip">${m}</span>`).join("");
   lista("#riskRules", P.riesgoReglas);
@@ -149,13 +117,12 @@ async function sha256(text) {
 
   $("#phaseList").innerHTML = P.fases.map((f, i) => `<li><span>${i + 1}</span><b>${f}</b></li>`).join("");
 
-  $("#investBody").innerHTML = P.conceptos.map(([t, v]) => `<tr><td>${t}</td><td class="num">${fmt(v)}</td></tr>`).join("");
-  $("#investTotal").textContent = fmt(total);
+  $("#pagoList").innerHTML = P.pagos.map(([m, v]) => `<li class="pago"><b>${m}</b><span>Monto a pagar</span><strong>${usd(v)}</strong></li>`).join("");
+  $("#investTotal").textContent = usd(total);
   $("#investBig").textContent = usd(total);
   $("#investBs").textContent = `Equivalencia referencial: ${bs(total * P.tipoCambio)}`;
-  $("#hitoList").innerHTML = P.hitos.map(([t, p]) => `<div class="hito"><div class="hito-pct">${p}%</div><div class="hito-txt"><b>${t}</b><div class="hito-bar"><i style="width:${p * 5}%"></i></div></div><div class="hito-usd">${usd((total * p) / 100)}</div></div>`).join("");
 
-  $("#mantTitle").textContent = `Mantenimiento: ${usd(P.mantenimiento)} mensuales`;
+  $("#mantPlans").innerHTML = `<div><small>Sin servidores</small><b>${usd(P.mantenimiento.sinServidores)}</b></div><div><small>Con servidores</small><b>${usd(P.mantenimiento.conServidores)}</b></div>`;
   lista("#mantList", P.incluyeMantenimiento);
   lista("#entregaList", P.entrega);
   lista("#externosList", P.externos);
@@ -855,11 +822,6 @@ app.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id ==
 $("#toolFill").addEventListener("click", venderRestantesYSortear);
 $("#toolTheme").addEventListener("click", () => { aplicarTema(!oscuro); render(); });
 $("#toolReset").addEventListener("click", () => { if (confirm("¿Reiniciar la demo? Se borrarán tus tickets y movimientos de prueba.")) reiniciar(); });
-$("#tryScratch").addEventListener("click", () => {
-  if (!S.user) S.user = { name: "María", contacto: "maria@correo.com" };
-  guardar(); ir("scratch");
-  $("#demo").scrollIntoView({ behavior: "smooth", block: "start" });
-});
 
 /* ---------- inicio ---------- */
 aplicarTema(oscuro);
