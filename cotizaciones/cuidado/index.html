@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Plataforma Web de Cuidado y Asistencia a Domicilio · Servisofts</title>
+  <meta name="description" content="Cotización COT-2026-004: plataforma web para contratar y administrar servicios de cuidado a domicilio, con portales para clientes y personal, panel administrativo y pagos QR dinámicos.">
+  <meta name="theme-color" content="#070912">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/cotizacion.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header data-nav></header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="s-hero">
+      <div class="bg-orbs"><span></span><span></span><span></span></div>
+      <div class="bg-grid"></div>
+      <div class="container s-hero-inner">
+        <div>
+          <a class="back" href="../">← Cotizaciones</a>
+          <span class="eyebrow">COT-2026-004 · Plataforma web</span>
+          <h1>Cuidado y asistencia <span class="grad-text">a domicilio</span></h1>
+          <p class="lead">Una plataforma web que conecta a las familias con el personal de atención: solicitudes en línea, pago con QR dinámico y un panel para administrar clientes, pacientes, personal y agenda.</p>
+          <div class="hero-cta">
+            <a href="#inversion" class="btn btn-primary">Ver inversión</a>
+            <a href="#demo" class="btn">Probar la demo</a>
+          </div>
+          <div class="kpis">
+            <div><b>3</b><span>servicios de atención</span></div>
+            <div><b id="kTotal"></b><span>inversión total</span></div>
+            <div><b>10–13</b><span>semanas de desarrollo</span></div>
+          </div>
+        </div>
+
+        <div class="care-visual" aria-hidden="true">
+          <div class="cv-card cv-main">
+            <div class="cv-head"><span class="cv-ic">🧓</span><div><b>Cuidado de adultos mayores</b><small>Solicitud SOL-2041 · mañana 08:00</small></div></div>
+            <div class="cv-track">
+              <div class="done"><i>✓</i><span>Solicitud creada</span></div>
+              <div class="done"><i>✓</i><span>Pago QR confirmado</span></div>
+              <div class="done"><i>✓</i><span>Personal asignado</span></div>
+              <div><i>4</i><span>Servicio en curso</span></div>
+            </div>
+          </div>
+          <div class="cv-card cv-pay"><span>📱</span><div><b>Pago recibido</b><small>QR dinámico · validado</small></div></div>
+          <div class="cv-card cv-staff"><span class="cv-av">MC</span><div><b>María C.</b><small>Personal asignado</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS ============ -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Servicios contemplados</span>
+          <h2>Tres tipos de <span class="grad-text">atención</span></h2>
+          <p class="lead">Cada servicio tiene su propia ficha de paciente, con los datos que el personal necesita para atender bien.</p>
+        </div>
+        <div class="grid grid-3" id="servGrid"></div>
+        <p class="legal reveal">Las actividades descritas son de acompañamiento y apoyo no clínico. Diagnóstico, tratamiento, procedimientos de enfermería, asesoramiento médico o intervenciones especializadas deben ser realizados únicamente por profesionales habilitados y conforme a la normativa aplicable. El alcance definitivo de cada servicio lo valida el cliente.</p>
+      </div>
+    </section>
+
+    <!-- ============ PLATAFORMA ============ -->
+    <section class="section section-alt" id="plataforma">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Alcance funcional</span>
+          <h2>Un sitio público y <span class="grad-text">tres portales</span></h2>
+          <p class="lead">Funciona desde el navegador de computadoras, tablets y celulares. Esta primera etapa no incluye aplicaciones móviles nativas.</p>
+        </div>
+        <div class="grid grid-2" id="portalGrid"></div>
+
+        <div class="card admin-mods reveal">
+          <h3>Módulos del panel administrativo</h3>
+          <div class="mods" id="modGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO ============ -->
+    <section class="section" id="demo">
+      <div class="container demo-wrap">
+        <div class="demo-copy reveal">
+          <span class="eyebrow">Demo interactiva</span>
+          <h2>Una solicitud, <span class="grad-text">de inicio a fin</span></h2>
+          <p class="lead">Crea una solicitud como cliente, págala con QR, asígnala desde administración y atiéndela como personal. Los datos y las tarifas son de ejemplo y se reinician al recargar.</p>
+          <div class="role-switch" id="roleSwitch" role="tablist" aria-label="Rol de la demo">
+            <button role="tab" data-role="cliente" class="on" aria-selected="true">👪 Cliente</button>
+            <button role="tab" data-role="admin" aria-selected="false">🗂️ Administración</button>
+            <button role="tab" data-role="personal" aria-selected="false">🩺 Personal</button>
+          </div>
+          <ul class="checks role-notes" id="roleNotes"></ul>
+        </div>
+        <div class="phone reveal">
+          <div class="phone-notch"></div>
+          <div class="app" id="app" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLUJO OPERATIVO ============ -->
+    <section class="section section-alt" id="flujo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Flujo operativo</span>
+          <h2>Del registro al <span class="grad-text">servicio finalizado</span></h2>
+          <p class="lead">La asignación de personal es manual y ocurre después de confirmado el pago.</p>
+        </div>
+        <div class="steps reveal" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PAGOS QR ============ -->
+    <section class="section" id="pagos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Módulo de pagos</span>
+          <h2>Pagos con <span class="grad-text">QR dinámico</span></h2>
+          <p class="lead">Integración con un proveedor financiero o bancario compatible con QR dinámico en Bolivia. Cada solicitud genera un QR con importe y referencia únicos.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <div class="icon-badge">🔁</div>
+            <h3>Flujo de pago</h3>
+            <ol class="next-steps" id="payFlow"></ol>
+          </div>
+          <div class="pay-side">
+            <div class="card reveal">
+              <div class="icon-badge">✅</div>
+              <h3>Qué incluye</h3>
+              <div class="pay-states" id="payStates"></div>
+              <ul class="checks" id="payFeats"></ul>
+            </div>
+            <div class="card reveal">
+              <div class="icon-badge">🏦</div>
+              <h3>Depende del proveedor</h3>
+              <p class="note">La integración requiere que el banco o proveedor elegido ofrezca API, documentación técnica, credenciales y un mecanismo de consulta o notificación de pagos. El cliente debe tener una cuenta habilitada y gestionar con el proveedor los accesos, contratos, pruebas y autorizaciones.</p>
+              <p class="note">El presupuesto contempla una integración estándar con un proveedor compatible. Si el proveedor no tiene API pública o exige desarrollos, certificaciones, homologaciones o intermediarios adicionales, el alcance, el plazo y el costo se revisan en una cotización complementaria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TÉCNICO Y ENTREGABLES ============ -->
+    <section class="section section-alt" id="tecnico">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Tecnología y entrega</span>
+          <h2>Cómo se construye y <span class="grad-text">qué se entrega</span></h2>
+        </div>
+        <div class="grid grid-2">
+          <div class="card reveal">
+            <div class="icon-badge">⚙️</div>
+            <h3>Alcance técnico</h3>
+            <ul class="checks" id="techList"></ul>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">📦</div>
+            <h3>Entregables</h3>
+            <ul class="checks" id="delivList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CRONOGRAMA ============ -->
+    <section class="section" id="cronograma">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cronograma</span>
+          <h2>Lista en <span class="grad-text">10 a 13 semanas</span></h2>
+          <p class="lead">El plazo corre desde la aprobación formal, la recepción del anticipo, la definición de los requerimientos pendientes y la disponibilidad de los accesos necesarios.</p>
+        </div>
+        <div class="timeline reveal" id="timeline"></div>
+        <p class="legal reveal">El calendario de la integración QR depende de la entrega oportuna de documentación, credenciales, ambiente de pruebas y soporte del proveedor financiero. Los tiempos de respuesta o aprobación de terceros no dependen del equipo de desarrollo.</p>
+      </div>
+    </section>
+
+    <!-- ============ INVERSIÓN ============ -->
+    <section class="section section-alt" id="inversion">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Inversión</span>
+          <h2>Propuesta <span class="grad-text">económica</span></h2>
+          <p class="lead">Todos los importes están expresados en bolivianos (Bs).</p>
+        </div>
+        <div class="invest reveal">
+          <div class="card invest-table-wrap">
+            <table class="invest-table">
+              <thead><tr><th>Ítem</th><th class="num">Importe</th></tr></thead>
+              <tbody id="investBody"></tbody>
+              <tfoot><tr><td>Total del proyecto</td><td class="num" id="investTotal"></td></tr></tfoot>
+            </table>
+          </div>
+          <aside class="invest-side">
+            <div class="card total-card">
+              <small>Inversión total</small>
+              <b id="investBig"></b>
+              <span>Pago en 3 hitos · 10 a 13 semanas</span>
+              <a class="btn btn-primary btn-block" href="../../#contacto">Aceptar propuesta</a>
+            </div>
+            <div class="card">
+              <h3>Forma de pago</h3>
+              <table class="invest-table pago-table">
+                <thead><tr><th>Hito</th><th class="num">Importe</th></tr></thead>
+                <tbody id="pagoBody"></tbody>
+                <tfoot><tr><td>Total</td><td class="num" id="pagoTotal"></td></tr></tfoot>
+              </table>
+            </div>
+          </aside>
+        </div>
+
+        <div class="card excl reveal">
+          <h3>No incluye, salvo contratación adicional</h3>
+          <ul class="checks muted-list excl-list" id="exclList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONDICIONES ============ -->
+    <section class="section" id="condiciones">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Antes de construir</span>
+          <h2>Responsabilidades y <span class="grad-text">condiciones</span></h2>
+        </div>
+        <div class="grid grid-3 cond-grid">
+          <div class="card reveal">
+            <div class="icon-badge">🤝</div>
+            <h3>A cargo del cliente</h3>
+            <ul class="checks" id="respList"></ul>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">🛡️</div>
+            <h3>Seguridad de la información</h3>
+            <p class="note">La plataforma manejará información personal y potencialmente sensible, incluidos datos de niños, adultos mayores y madres. Se implementarán controles de acceso por rol, autenticación, validaciones y medidas razonables de protección dentro del alcance técnico contratado.</p>
+            <p class="note">El cliente define y aprueba las políticas de privacidad, los consentimientos, los plazos de retención y los procedimientos internos para tratar estos datos.</p>
+            <p class="note">Se recomienda recopilar solo los datos de salud estrictamente necesarios para coordinar el servicio y restringir su acceso al personal autorizado.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon-badge">📋</div>
+            <h3>Supuestos comerciales</h3>
+            <ul class="checks" id="supList"></ul>
+          </div>
+        </div>
+        <p class="legal reveal">La aprobación de esta propuesta representa la conformidad con el alcance, la inversión y las condiciones generales aquí descritas. Los detalles funcionales pendientes y el proveedor de pagos QR se documentan y validan antes de iniciar las etapas de desarrollo correspondientes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-footer></footer>
+
+  <script src="../../assets/js/brand.js" data-root="../../" data-active="cotizaciones"></script>
+  <script src="index.js"></script>
+</body>
+</html>

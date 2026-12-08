@@ -50,6 +50,18 @@ const COTIZACIONES = [
     cover: "linear-gradient(135deg,#3b0a8f 0%,#7c22d9 55%,#f5b301 100%)",
     tags: ["Raspaditas físicas", "Códigos QR", "App de vendedores"],
     fecha: "2026-11-11",
+  },
+  {
+    slug: "cuidado",
+    codigo: "COT-2026-004",
+    titulo: "Plataforma Web de Cuidado y Asistencia a Domicilio",
+    resumen: "Conecta a las familias con el personal de atención: solicitudes en línea, portales para clientes y personal, panel administrativo y pagos QR dinámicos.",
+    tipo: "Plataforma web",
+    estado: "En revisión",
+    emoji: "🏡",
+    cover: "linear-gradient(135deg,#0f2942 0%,#17907f 55%,#5fd4b4 100%)",
+    tags: ["Pagos QR", "Portal de clientes", "Panel administrativo"],
+    fecha: "2026-12-07",
   }
 ];
 
